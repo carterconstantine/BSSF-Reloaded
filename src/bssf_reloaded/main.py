@@ -1,16 +1,24 @@
-import nextcord
-from nextcord.ext import commands
 import os
+import asyncio
 from dotenv import load_dotenv
+from bot import ScoreFeed
 
-load_dotenv()
-token = str(os.getenv("BOT_TOKEN"))
+async def main():
+    load_dotenv()
+    token = os.getenv("BOT_TOKEN")
 
-intents = nextcord.Intents.default()
-bot = commands.Bot(intents=intents)
+    if token is None:
+        raise RuntimeError("BOT_TOKEN not set in .env")
 
-@bot.event
-async def on_ready():
-    print("Bot is ready.")
+    bot = ScoreFeed()
 
-bot.run(token)
+    try:
+        await bot.init()
+        await bot.start(token)
+    finally:
+        await bot.close()
+
+try:
+    asyncio.run(main())
+except KeyboardInterrupt:
+    print("Score Feed shut down!")
