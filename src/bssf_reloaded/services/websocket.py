@@ -1,4 +1,6 @@
 import asyncio
+import json
+
 import aiohttp
 
 class WebsocketClient:
@@ -22,7 +24,7 @@ class WebsocketClient:
     async def listen(self):
         async for response in self.websocket:
             if response.type == aiohttp.WSMsgType.TEXT:
-                await self.on_message(response)
+                await self.on_message(response.data)
             elif response.type == aiohttp.WSMsgType.CLOSED:
                 print(f"Connection to {self.socket_url} closed")
             elif response.type == aiohttp.WSMsgType.ERROR:

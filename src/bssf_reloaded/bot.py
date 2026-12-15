@@ -3,6 +3,7 @@ import discord
 from discord.ext import commands
 from src.bssf_reloaded.services.api import APIClient
 from src.bssf_reloaded.services.websocket import WebsocketClient
+from src.bssf_reloaded.utils.score_parser import ScoreParser
 
 class ScoreFeed(commands.Bot):
     def __init__(self):
@@ -15,7 +16,7 @@ class ScoreFeed(commands.Bot):
         self.accsaber_api = None
         self.websocket = None
         self.websocket_initialized = False
-        self.websocket_url = "wss://scoresaber.com/ws/scorefeed/"
+        self.score_parser = None
 
     async def init(self):
         print("Initializing Score Feed bot")
@@ -26,13 +27,22 @@ class ScoreFeed(commands.Bot):
         )
         self.accsaber_api = APIClient(
             self.session,
-            "https://api.accsaber.com/"
+            "https://api.accsaber.com/v1/"
+        )
+        self.score_parser = ScoreParser(
+            self.scoresaber_api,
+            self.accsaber_api
         )
         self.websocket = WebsocketClient(
             self.session,
-            self.websocket_url,
-            self.print_websocket_response
+            "wss://scoresaber.com/ws/scorefeed/",
+            self.on_score
         )
+
+    async def on_score(self, message):
+        score_data = await self.score_parser.parse_response(message)
+        if score_data:
+            print(score_data)
 
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.
@@ -47,10 +57,6 @@ class ScoreFeed(commands.Bot):
         if not self.websocket_initialized:
             await self.websocket.connect()
             self.websocket_initialized = True
-
-    # Temp function for showing websocket outputs
-    async def print_websocket_response(self, response):
-        print(response)
 
     async def close(self):
         if self.websocket:
