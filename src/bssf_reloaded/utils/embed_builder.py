@@ -43,7 +43,7 @@ class EmbedBuilder:
 
         if more_data:
             embed.add_field(
-                name=f"L|R ⚔ "
+                name=f"L|R ⚔️ "
                      f"{round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}",
                 value="\u200b",
                 inline=True
