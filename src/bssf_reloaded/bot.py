@@ -4,6 +4,7 @@ from discord.ext import commands
 from src.bssf_reloaded.services.api import APIClient
 from src.bssf_reloaded.services.websocket import WebsocketClient
 from src.bssf_reloaded.utils.score_parser import ScoreParser
+from src.bssf_reloaded.utils.embed_builder import EmbedBuilder
 
 class ScoreFeed(commands.Bot):
     def __init__(self):
@@ -42,7 +43,10 @@ class ScoreFeed(commands.Bot):
     async def on_score(self, message):
         score_data = await self.score_parser.parse_response(message)
         if score_data:
-            print(score_data)
+            embed = await EmbedBuilder.build_embed(score_data)
+            view = await EmbedBuilder.build_view(score_data)
+            channel = self.get_channel(1520772239749025822)
+            await channel.send(embed=embed, view=view)
 
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.

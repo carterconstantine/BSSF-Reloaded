@@ -10,16 +10,25 @@ class WebsocketClient:
         self.on_message = on_message
         self.websocket = None
         self.websocket_task = None
+        self.stopped = False
 
     async def connect(self):
-        self.websocket = await self.session.ws_connect(
-            self.socket_url,
-            heartbeat=30
+        self.stopped = False
+        self.websocket_task = asyncio.create_task(
+            self.connection_loop()
         )
 
-        self.websocket_task = asyncio.create_task(
-            self.listen()
-        )
+    async def connection_loop(self):
+        while not self.stopped:
+            self.websocket = await self.session.ws_connect(
+                self.socket_url,
+                heartbeat=30
+            )
+
+            await self.listen()
+
+            if self.stopped:
+                break
 
     async def listen(self):
         async for response in self.websocket:
@@ -31,6 +40,8 @@ class WebsocketClient:
                 print(f"Error received from {self.socket_url}")
 
     async def close(self):
+        self.stopped = True
+
         if self.websocket and not self.websocket.closed:
             await self.websocket.close()
 
