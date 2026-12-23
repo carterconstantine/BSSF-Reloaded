@@ -4,7 +4,7 @@ class EmbedBuilder:
         pass
 
     @staticmethod
-    async def build_embed(data):
+    async def build_embed(data, more_data=False):
         embed = discord.Embed(
             title=f"{data['player_name']} "
                   f"scored on {data['song_name']} [{data['difficulty_name']}]!",
@@ -41,6 +41,24 @@ class EmbedBuilder:
             inline=True
         )
 
+        if more_data:
+            embed.add_field(
+                name=f"L|R ⚔ "
+                     f"{round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"FC Acc 🌟 {round(data["fc_acc"] * 100, 2)}",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"FC PP ✨ {round(data["fc_pp"], 2)}",
+                value="\u200b",
+                inline=True
+            )
+
         if data["modifiers"]:
             embed.add_field(
                 name=", ".join(data["modifiers"]),
@@ -51,7 +69,7 @@ class EmbedBuilder:
         return embed
 
     @staticmethod
-    async def build_view(data):
+    async def build_view(data, more_data=False):
         view = discord.ui.View()
 
         view.add_item(
@@ -69,5 +87,13 @@ class EmbedBuilder:
                     f"&autoPlay=true"
             )
         )
+
+        if not more_data:
+            view.add_item(
+                discord.ui.Button(
+                    label=f"More Stats",
+                    custom_id=f"more_stats:{data["score_id"]}"
+                )
+            )
 
         return view

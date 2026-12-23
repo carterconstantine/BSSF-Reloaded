@@ -48,6 +48,19 @@ class ScoreFeed(commands.Bot):
             channel = self.get_channel(1520772239749025822)
             await channel.send(embed=embed, view=view)
 
+    async def on_interaction(self, interaction):
+        custom_id = interaction.data.get("custom_id", "")
+
+        if custom_id.startswith("more_stats:"):
+            score_id = custom_id.split(":")[1]
+
+            score_data = await self.score_parser.data_from_score_id(score_id)
+
+            embed = await EmbedBuilder.build_embed(score_data, more_data=True)
+            view = await EmbedBuilder.build_view(score_data, more_data=True)
+
+            await interaction.response.edit_message(embed=embed, view=view)
+
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.
         # IDK why just checking self.user directly or using an assertion
