@@ -57,8 +57,10 @@ class ScoreParser:
         elif rank <= 10:
             color = discord.Color.purple()
         elif rank <= 25:
-            color = discord.Color.green()
+            color = discord.Color.teal()
         elif rank <= 50:
+            color = discord.Color.green()
+        elif rank <= 100:
             color = discord.Color.yellow()
         else:
             color = None
