@@ -47,6 +47,9 @@ class ScoreFeed(commands.Bot):
             view = await EmbedBuilder.build_view(score_data)
             channel = self.get_channel(1520772239749025822)
             await channel.send(embed=embed, view=view)
+            if score_data["ss_pp"] >= 500 or score_data["rank"] <= 25:
+                channel = self.get_channel(1585390788445999104)
+                await channel.send(embed=embed, view=view)
 
     async def on_interaction(self, interaction):
         custom_id = interaction.data.get("custom_id", "")
