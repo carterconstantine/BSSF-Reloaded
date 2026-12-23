@@ -47,7 +47,7 @@ class ScoreFeed(commands.Bot):
             view = await EmbedBuilder.build_view(score_data)
             channel = self.get_channel(1520772239749025822)
             await channel.send(embed=embed, view=view)
-            if score_data["ss_pp"] >= 500 or score_data["rank"] <= 25:
+            if score_data["ss_pp"] >= 500 and score_data["rank"] <= 25:
                 channel = self.get_channel(1585390788445999104)
                 await channel.send(embed=embed, view=view)
 
@@ -55,6 +55,8 @@ class ScoreFeed(commands.Bot):
         custom_id = interaction.data.get("custom_id", "")
 
         if custom_id.startswith("more_stats:"):
+            await interaction.response.defer(ephemeral=True)
+
             score_id = custom_id.split(":")[1]
 
             score_data = await self.score_parser.data_from_score_id(score_id)
@@ -62,7 +64,7 @@ class ScoreFeed(commands.Bot):
             embed = await EmbedBuilder.build_embed(score_data, more_data=True)
             view = await EmbedBuilder.build_view(score_data, more_data=True)
 
-            await interaction.response.edit_message(embed=embed, view=view)
+            await interaction.edit_original_response(embed=embed, view=view)
 
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.
