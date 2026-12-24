@@ -26,35 +26,35 @@ class EmbedBuilder:
         )
 
         embed.add_field(
-            name=f"Stars ⭐ {data["ss_stars"]}",
+            name=f"⭐ Stars: {data["ss_stars"]}",
             value="\u200b",
             inline=True
         )
         embed.add_field(
-            name=f"Combo 📈 {data["max_combo"]}",
+            name=f"📈 Combo: {data["max_combo"]}",
             value="\u200b",
             inline=True
         )
         embed.add_field(
-            name=f"Mistakes ❌ {data["mistakes"]}",
+            name=f"❌ Mistakes: {data["mistakes"]}",
             value="\u200b",
             inline=True
         )
 
         if more_data:
             embed.add_field(
-                name=f"L|R ⚔️ "
-                     f"{round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}",
+                name=f"⚔️ L|R: "
+                     f"{round(data["left_acc"], 2)}|{round(data['right_acc'], 2)}",
                 value="\u200b",
                 inline=True
             )
             embed.add_field(
-                name=f"FC Acc 🌟 {round(data["fc_acc"] * 100, 2)}",
+                name=f"🌟 FC Acc: {round(data["fc_acc"] * 100, 2)}",
                 value="\u200b",
                 inline=True
             )
             embed.add_field(
-                name=f"FC PP ✨ {round(data["fc_pp"], 2)}",
+                name=f"✨ FC PP: {round(data["fc_pp"], 2)}",
                 value="\u200b",
                 inline=True
             )
@@ -74,9 +74,9 @@ class EmbedBuilder:
 
         view.add_item(
             discord.ui.Button(
-                label=f"View Map on ScoreSaber",
+                label=f"View on ScoreSaber",
                 url=f"https://scoresaber.com/map/{data["map_id"]}"
-                    f"/difficulty/{data["difficulty_id"]}"
+                    f"/difficulty/{data["difficulty_id"]}?highlight={data["score_id"]}"
             )
         )
 

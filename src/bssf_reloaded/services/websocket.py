@@ -11,6 +11,8 @@ class WebsocketClient:
         self.websocket = None
         self.websocket_task = None
         self.stopped = False
+        self.reconnect_delay = 1
+        self.max_reconnect_delay = 30
 
     async def connect(self):
         self.stopped = False
@@ -20,20 +22,33 @@ class WebsocketClient:
 
     async def connection_loop(self):
         while not self.stopped:
-            self.websocket = await self.session.ws_connect(
-                self.socket_url,
-                heartbeat=30
-            )
+            try:
+                async with self.session.ws_connect(
+                        self.socket_url,
+                        heartbeat=30
+                ) as websocket:
+                    self.websocket = websocket
+                    self.reconnect_delay = 1
 
-            await self.listen()
+                    await self.listen()
 
-            if self.stopped:
-                break
+            finally:
+                self.websocket = None
+
+            if not self.stopped:
+                await asyncio.sleep(self.reconnect_delay)
+                self.reconnect_delay = min(
+                    self.reconnect_delay * 2,
+                    self.max_reconnect_delay
+                )
 
     async def listen(self):
         async for response in self.websocket:
             if response.type == aiohttp.WSMsgType.TEXT:
-                await self.on_message(response.data)
+                try:
+                    await self.on_message(response.data)
+                except Exception:
+                    raise
             elif response.type == aiohttp.WSMsgType.CLOSED:
                 print(f"Connection to {self.socket_url} closed")
             elif response.type == aiohttp.WSMsgType.ERROR:
