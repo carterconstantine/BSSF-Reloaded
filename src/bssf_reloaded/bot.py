@@ -55,16 +55,50 @@ class ScoreFeed(commands.Bot):
         custom_id = interaction.data.get("custom_id", "")
 
         if custom_id.startswith("more_stats:"):
-            await interaction.response.defer(ephemeral=True)
+            await interaction.response.defer()
 
-            score_id = custom_id.split(":")[1]
+            embed = interaction.message.embeds[0]
+            view = interaction.message.components
 
-            score_data = await self.score_parser.data_from_score_id(score_id)
+            new_data = custom_id.split(":")
 
-            embed = await EmbedBuilder.build_embed(score_data, more_data=True)
-            view = await EmbedBuilder.build_view(score_data, more_data=True)
+            try:
+                mods = embed.fields[3].name
+                embed.remove_field(3)
+            except IndexError:
+                mods = None
 
-            await interaction.edit_original_response(embed=embed, view=view)
+            embed.add_field(
+                name=f"⚔️ L|R: {new_data[1]}",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"🌟 FC Acc: {new_data[2]}",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"✨ FC PP: {new_data[3]}",
+                value="\u200b",
+                inline=True
+            )
+
+            if mods:
+                embed.add_field(
+                    name=mods,
+                    value="\u200b",
+                    inline=True
+                )
+
+            new_view = discord.ui.View()
+
+            for row in view:
+                for component in row.children:
+                    if component.custom_id != custom_id:
+                        new_view.add_item(discord.ui.Button.from_component(component))
+
+            await interaction.edit_original_response(embed=embed, view=new_view)
 
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.

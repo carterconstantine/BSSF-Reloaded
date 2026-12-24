@@ -41,24 +41,6 @@ class EmbedBuilder:
             inline=True
         )
 
-        if more_data:
-            embed.add_field(
-                name=f"⚔️ L|R: "
-                     f"{round(data["left_acc"], 2)}|{round(data['right_acc'], 2)}",
-                value="\u200b",
-                inline=True
-            )
-            embed.add_field(
-                name=f"🌟 FC Acc: {round(data["fc_acc"] * 100, 2)}",
-                value="\u200b",
-                inline=True
-            )
-            embed.add_field(
-                name=f"✨ FC PP: {round(data["fc_pp"], 2)}",
-                value="\u200b",
-                inline=True
-            )
-
         if data["modifiers"]:
             embed.add_field(
                 name=", ".join(data["modifiers"]),
@@ -88,12 +70,15 @@ class EmbedBuilder:
             )
         )
 
-        if not more_data:
-            view.add_item(
-                discord.ui.Button(
-                    label=f"More Stats",
-                    custom_id=f"more_stats:{data["score_id"]}"
-                )
+        view.add_item(
+            discord.ui.Button(
+                label=f"More Stats",
+                custom_id=f"more_stats:"
+                          f"{round(data["left_acc"], 2)}|"
+                          f"{round(data['right_acc'], 2)}:"
+                          f"{round(data["fc_acc"] * 100, 2)}:"
+                          f"{round(data["fc_pp"], 2)}"
             )
+        )
 
         return view
