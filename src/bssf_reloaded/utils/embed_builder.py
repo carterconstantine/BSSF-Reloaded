@@ -70,9 +70,9 @@ class EmbedBuilder:
             discord.ui.Button(
                 label=f"More Stats",
                 custom_id=f"more_stats:"
-                          f"{round(data["left_acc"], 2)}|"
+                          f"{round(data["left_acc"], 2)}:"
                           f"{round(data['right_acc'], 2)}:"
-                          f"{round(data["fc_acc"] * 100, 2)}%:"
+                          f"{round(data["fc_acc"] * 100, 2)}:"
                           f"{round(data["fc_pp"], 2)}"
             )
         )
@@ -88,12 +88,12 @@ class EmbedBuilder:
             mods = None
 
         embed.add_field(
-            name=f"⚔️ L|R: {more_stats["hand_acc"]}",
+            name=f"⚔️ L|R: {more_stats["left_acc"]}|{more_stats['right_acc']}",
             value="\u200b",
             inline=True
         )
         embed.add_field(
-            name=f"🌟 FC Acc: {more_stats["fc_acc"]}",
+            name=f"🌟 FC Acc: {more_stats["fc_acc"]}%",
             value="\u200b",
             inline=True
         )

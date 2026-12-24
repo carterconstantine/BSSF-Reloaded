@@ -62,9 +62,10 @@ class ScoreFeed(commands.Bot):
             split_custom_id = custom_id.split(":")
 
             more_stats = {
-                "hand_acc": split_custom_id[1],
-                "fc_acc": split_custom_id[2],
-                "fc_pp": split_custom_id[3],
+                "left_acc": split_custom_id[1],
+                "right_acc": split_custom_id[2],
+                "fc_acc": split_custom_id[3],
+                "fc_pp": split_custom_id[4],
             }
 
             new_embed, new_view = await EmbedBuilder.add_more_stats(embed, view, more_stats)
