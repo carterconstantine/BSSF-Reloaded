@@ -72,7 +72,7 @@ class EmbedBuilder:
                 custom_id=f"more_stats:"
                           f"{round(data["left_acc"], 2)}|"
                           f"{round(data['right_acc'], 2)}:"
-                          f"{round(data["fc_acc"] * 100, 2)}:"
+                          f"{round(data["fc_acc"] * 100, 2)}%:"
                           f"{round(data["fc_pp"], 2)}"
             )
         )
