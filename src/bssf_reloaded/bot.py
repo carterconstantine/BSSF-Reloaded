@@ -43,8 +43,7 @@ class ScoreFeed(commands.Bot):
     async def on_score(self, message):
         score_data = await self.score_parser.parse_response(message)
         if score_data:
-            embed = await EmbedBuilder.build_embed(score_data)
-            view = await EmbedBuilder.build_view(score_data)
+            embed, view = await EmbedBuilder.build_embed(score_data)
             channel = self.get_channel(1520772239749025822)
             await channel.send(embed=embed, view=view)
             if score_data["ss_pp"] >= 500 or score_data["rank"] <= 10:
@@ -58,47 +57,19 @@ class ScoreFeed(commands.Bot):
             await interaction.response.defer()
 
             embed = interaction.message.embeds[0]
-            view = interaction.message.components
+            view = interaction.message.components[0]
 
-            new_data = custom_id.split(":")
+            split_custom_id = custom_id.split(":")
 
-            try:
-                mods = embed.fields[3].name
-                embed.remove_field(3)
-            except IndexError:
-                mods = None
+            more_stats = {
+                "hand_acc": split_custom_id[1],
+                "fc_acc": split_custom_id[2],
+                "fc_pp": split_custom_id[3],
+            }
 
-            embed.add_field(
-                name=f"⚔️ L|R: {new_data[1]}",
-                value="\u200b",
-                inline=True
-            )
-            embed.add_field(
-                name=f"🌟 FC Acc: {new_data[2]}",
-                value="\u200b",
-                inline=True
-            )
-            embed.add_field(
-                name=f"✨ FC PP: {new_data[3]}",
-                value="\u200b",
-                inline=True
-            )
+            new_embed, new_view = await EmbedBuilder.add_more_stats(embed, view, more_stats)
+            await interaction.edit_original_response(embed=new_embed, view=new_view)
 
-            if mods:
-                embed.add_field(
-                    name=mods,
-                    value="\u200b",
-                    inline=True
-                )
-
-            new_view = discord.ui.View()
-
-            for row in view:
-                for component in row.children:
-                    if component.custom_id != custom_id:
-                        new_view.add_item(discord.ui.Button.from_component(component))
-
-            await interaction.edit_original_response(embed=embed, view=new_view)
 
     async def on_ready(self):
         # This boilerplate is here so PyCharm doesn't try to fight me.

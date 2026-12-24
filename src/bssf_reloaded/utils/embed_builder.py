@@ -4,7 +4,7 @@ class EmbedBuilder:
         pass
 
     @staticmethod
-    async def build_embed(data, more_data=False):
+    async def build_embed(data):
         embed = discord.Embed(
             title=f"{data['player_name']} "
                   f"scored on {data['song_name']} [{data['difficulty_name']}]!",
@@ -48,10 +48,6 @@ class EmbedBuilder:
                 inline=True
             )
 
-        return embed
-
-    @staticmethod
-    async def build_view(data, more_data=False):
         view = discord.ui.View()
 
         view.add_item(
@@ -81,4 +77,46 @@ class EmbedBuilder:
             )
         )
 
-        return view
+        return embed, view
+
+    @staticmethod
+    async def add_more_stats(embed, view, more_stats):
+        try:
+            mods = embed.fields[3].name
+            embed.remove_field(3)
+        except IndexError:
+            mods = None
+
+        embed.add_field(
+            name=f"⚔️ L|R: {more_stats["hand_acc"]}",
+            value="\u200b",
+            inline=True
+        )
+        embed.add_field(
+            name=f"🌟 FC Acc: {more_stats["fc_acc"]}",
+            value="\u200b",
+            inline=True
+        )
+        embed.add_field(
+            name=f"✨ FC PP: {more_stats["fc_pp"]}",
+            value="\u200b",
+            inline=True
+        )
+
+        if mods:
+            embed.add_field(
+                name=mods,
+                value="\u200b",
+                inline=True
+            )
+
+        new_view = discord.ui.View()
+
+        for component in view.children:
+            if (
+                component.custom_id is None or not
+                component.custom_id.startswith("more_stats:")
+            ):
+                new_view.add_item(discord.ui.Button.from_component(component))
+
+        return embed, new_view
