@@ -42,8 +42,17 @@ class WebsocketClient:
     async def close(self):
         self.stopped = True
 
-        if self.websocket and not self.websocket.closed:
-            await self.websocket.close()
+        task = self.websocket_task
 
-        if self.websocket_task:
-            await self.websocket_task
+        if task and not task.done():
+            task.cancel()
+
+            try:
+                await task
+            except asyncio.CancelledError:
+                pass
+
+        self.websocket_task = None
+        self.websocket = None
+
+        print("WebSocket client shut down")
