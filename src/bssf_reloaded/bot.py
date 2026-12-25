@@ -47,7 +47,7 @@ class ScoreFeed(commands.Bot):
                 embed, view = await EmbedBuilder.build_embed(score_data, lb)
                 channel = self.get_channel(1520772239749025822)
                 await channel.send(embed=embed, view=view)
-                if score_data["ss_pp"] >= 500 or score_data["rank"] <= 10:
+                if score_data["ss_pp"] >= 500 or score_data["acc_pp"] >= 900 or score_data["rank"] <= 10:
                     channel = self.get_channel(1585390788445999104)
                     await channel.send(embed=embed, view=view)
 
