@@ -4,13 +4,34 @@ class EmbedBuilder:
         pass
 
     @staticmethod
-    async def build_embed(data):
+    async def build_embed(data, leaderboard):
+        if leaderboard == "ss":
+            main_line = (
+                f"# <:scoresaber:1585140106098905159> **#{data['rank']}** "
+                f"/ **{round(data['acc'] * 100, 2)}%** "
+                f"/ **{round(data['ss_pp'], 2)}pp**"
+            )
+            author_url = f"https://scoresaber.com/u/{data['player_id']}"
+            field_1 = f"⭐ Stars: {data["ss_stars"]}"
+            field_2 = f"📈 Combo: {data["max_combo"]}"
+            field_3 = f"❌ Mistakes: {data["mistakes"]}"
+        elif leaderboard == "acc":
+            main_line = (
+                f"# <:accsaber:1585750521313235124> **#{data['rank']}** "
+                f"/ **{round(data['acc'] * 100, 2)}%** "
+                f"/ **{round(data['acc_pp'], 2)}ap**"
+            )
+            author_url = f"https://accsaber.com/players/{data['player_id']}"
+            field_1 = f"🧩 Complexity: {data["acc_stars"]}"
+            field_2 = f"📈 115 Streak: {data["115_streak"]}"
+            field_3 = f"⚔️ L|R: {round(data["left_acc"], 2)}|{round(data['right_acc'], 2)}"
+        else:
+            return None
+
         embed = discord.Embed(
             title=f"{data['player_name']} "
                   f"scored on {data['song_name']} [{data['difficulty_name']}]!",
-            description=f"# <:scoresaber:1585140106098905159> **#{data['rank']}** "
-                        f"/ **{round(data['acc'] * 100, 2)}%** "
-                        f"/ **{round(data['ss_pp'], 2)}pp**",
+            description=main_line,
             color=data["color"],
             url=f"https://beatsaver.com/maps/{data['beatsaver_id']}",
         )
@@ -22,21 +43,21 @@ class EmbedBuilder:
         embed.set_author(
             name=data["player_name"],
             icon_url=data["player_pfp"],
-            url=f"https://scoresaber.com/u/{data['player_id']}",
+            url=author_url,
         )
 
         embed.add_field(
-            name=f"⭐ Stars: {data["ss_stars"]}",
+            name=field_1,
             value="\u200b",
             inline=True
         )
         embed.add_field(
-            name=f"📈 Combo: {data["max_combo"]}",
+            name=field_2,
             value="\u200b",
             inline=True
         )
         embed.add_field(
-            name=f"❌ Mistakes: {data["mistakes"]}",
+            name=field_3,
             value="\u200b",
             inline=True
         )
@@ -66,16 +87,18 @@ class EmbedBuilder:
             )
         )
 
-        view.add_item(
-            discord.ui.Button(
-                label=f"More Stats",
-                custom_id=f"more_stats:"
-                          f"{round(data["left_acc"], 2)}:"
-                          f"{round(data['right_acc'], 2)}:"
-                          f"{round(data["fc_acc"] * 100, 2)}:"
-                          f"{round(data["fc_pp"], 2)}"
+
+        if leaderboard == "ss":
+            view.add_item(
+                discord.ui.Button(
+                    label=f"More Stats",
+                    custom_id=f"more_stats:"
+                              f"{round(data["left_acc"], 2)}:"
+                              f"{round(data['right_acc'], 2)}:"
+                              f"{round(data["fc_acc"] * 100, 2)}:"
+                              f"{round(data["fc_pp"], 2)}"
+                )
             )
-        )
 
         return embed, view
 

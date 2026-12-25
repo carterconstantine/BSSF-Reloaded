@@ -3,7 +3,7 @@ class CurveInterpolator:
         pass
 
     @staticmethod
-    async def interpolate(acc, points):
+    def interpolate(acc, points):
         acc = min(acc, 1)
 
         i = 0

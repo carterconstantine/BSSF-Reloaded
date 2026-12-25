@@ -1,6 +1,8 @@
-from src.bssf_reloaded.utils.pp_calculation.curve_interpolator import CurveInterpolator
+from src.bssf_reloaded.utils.leaderboard.curve_interpolator import CurveInterpolator
 
-class ScoreSaberPP:
+class ScoreSaber:
+    star_multiplier = 42.11
+
     def __init__(self, api):
         self.api = api
 
@@ -13,4 +15,4 @@ class ScoreSaberPP:
         )
         curve = curve["curve"]
         curve.reverse()
-        return stars * 42.11 * await CurveInterpolator.interpolate(accuracy, curve)
+        return stars * ScoreSaber.star_multiplier * CurveInterpolator.interpolate(accuracy, curve)

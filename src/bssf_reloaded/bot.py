@@ -43,12 +43,13 @@ class ScoreFeed(commands.Bot):
     async def on_score(self, message):
         score_data = await self.score_parser.parse_response(message)
         if score_data:
-            embed, view = await EmbedBuilder.build_embed(score_data)
-            channel = self.get_channel(1520772239749025822)
-            await channel.send(embed=embed, view=view)
-            if score_data["ss_pp"] >= 500 or score_data["rank"] <= 10:
-                channel = self.get_channel(1585390788445999104)
+            for lb in score_data["leaderboards"]:
+                embed, view = await EmbedBuilder.build_embed(score_data, lb)
+                channel = self.get_channel(1520772239749025822)
                 await channel.send(embed=embed, view=view)
+                if score_data["ss_pp"] >= 500 or score_data["rank"] <= 10:
+                    channel = self.get_channel(1585390788445999104)
+                    await channel.send(embed=embed, view=view)
 
     async def on_interaction(self, interaction):
         custom_id = interaction.data.get("custom_id", "")

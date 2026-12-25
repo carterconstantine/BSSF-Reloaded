@@ -1,14 +1,18 @@
 import json
 import discord
 
-from src.bssf_reloaded.utils.pp_calculation.scoresaber import ScoreSaberPP
+from aiohttp import ClientResponseError
+
+from src.bssf_reloaded.utils.leaderboard.scoresaber import ScoreSaber
+from bssf_reloaded.utils.leaderboard.accsaber import AccSaber
 
 
 class ScoreParser:
     def __init__(self, scoresaber_api, accsaber_api):
-        self.scoresaber_api = scoresaber_api
-        self.accsaber_api = accsaber_api
-        self.scoresaber_pp_calculator = ScoreSaberPP(self.scoresaber_api)
+        self.ss_api = scoresaber_api
+        self.acc_api = accsaber_api
+        self.ss_utils = ScoreSaber(self.ss_api)
+        self.acc_utils = AccSaber()
 
     @staticmethod
     async def get_json(response):
@@ -31,24 +35,51 @@ class ScoreParser:
         return await self.data_from_score_id(score_id)
 
     async def data_from_score_id(self, score_id):
-        ss_data = await self.scoresaber_api.get(
-            f"scores/{score_id}",
-            params={
-                "realmId": 2
-            }
-        )
-        if ss_data["score"]["pp"] == 0:
+        ss_data = await self.ss_api.get(f"scores/{score_id}?realmId=2")
+
+        map_hash = ss_data["leaderboard"]["map"]["hash"]
+        map_diff_num = ss_data["leaderboard"]["difficulty"]["difficulty"]
+        acc = ss_data["score"]["accuracy"]
+        try:
+            acc_data = await self.acc_api.get(
+                f"maps/hash/{map_hash}"
+                f"?difficulty={self.acc_utils.convert_difficulty(map_diff_num)}"
+            )
+            try:
+                acc_stars = acc_data["difficulties"][0].get("complexity", 0)
+            except IndexError:
+                acc_stars = 0
+            acc_pp = self.acc_utils.calculate(acc_stars, acc)
+        except ClientResponseError:
+            acc_stars = 0
+            acc_pp = 0
+
+
+        leaderboards = []
+        if ss_data["score"]["pp"]:
+            leaderboards.append("ss")
+        if acc_stars:
+            leaderboards.append("acc")
+
+        if not leaderboards:
             return None
 
-        # Unfinished, will aggregate more ScoreSaber and AccSaber data!
         raw_difficulty = ss_data["leaderboard"]["difficulty"]["rawDifficulty"]
         split_raw_difficulty = raw_difficulty.split("_")
         difficulty_name = split_raw_difficulty[1]
 
         fc_acc = ss_data["scoreStats"]["fcAcc"]
-        ss_stars = ss_data["leaderboard"].get("realm", {}).get("stars", 0)
         leaderboard_id = ss_data["leaderboard"]["id"]
-        fc_pp = await self.scoresaber_pp_calculator.calculate(leaderboard_id, ss_stars, fc_acc)
+        ss_stars = ss_data["leaderboard"].get("realm", {}).get("stars", 0)
+
+        if "ss" in leaderboards:
+            fc_pp = await self.ss_utils.calculate(
+                leaderboard_id,
+                ss_stars,
+                fc_acc
+            )
+        else:
+            fc_pp = 0
 
 
         rank = ss_data["score"]["rank"]
@@ -65,6 +96,7 @@ class ScoreParser:
         else:
             color = None
 
+
         return {
             "player_name": ss_data["score"]["player"]["name"],
             "player_pfp": ss_data["score"]["player"]["avatar"],
@@ -72,7 +104,7 @@ class ScoreParser:
             "song_name": ss_data["leaderboard"]["map"]["songName"],
             "difficulty_name": difficulty_name,
             "rank": ss_data["score"]["rank"],
-            "acc": ss_data["score"]["accuracy"],
+            "acc": acc,
             "ss_pp": ss_data["score"]["pp"],
             "ss_stars": ss_stars,
             "score_id": score_id,
@@ -90,5 +122,9 @@ class ScoreParser:
             "right_acc": ss_data["scoreStats"]["accRight"],
             "left_acc": ss_data["scoreStats"]["accLeft"],
             "fc_acc": fc_acc,
-            "fc_pp": fc_pp
+            "fc_pp": fc_pp,
+            "115_streak": ss_data["scoreStats"]["max115Streak"],
+            "acc_stars": acc_stars,
+            "acc_pp": acc_pp,
+            "leaderboards": leaderboards,
         }
