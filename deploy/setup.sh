@@ -19,3 +19,5 @@ chmod +x /usr/local/bin/update-score-feed
 systemctl daemon-reload
 systemctl enable score-feed.service
 echo "please set up .env file in /src/BSSF-Reloaded then run systemctl start score-feed.service"
+
+exec bash
