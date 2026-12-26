@@ -1,0 +1,12 @@
+#!/bin/bash
+
+cd /srv/BSSF-Reloaded || exit
+
+systemctl stop score-feed.service
+
+git fetch
+git reset --hard origin/main
+
+uv sync --locked
+
+systemctl start score-feed.service

@@ -1,0 +1,14 @@
+[Unit]
+Description=Beat Saber Score Feed
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/BSSF-Reloaded
+ExecStart=/srv/BSSF-Reloaded/.venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

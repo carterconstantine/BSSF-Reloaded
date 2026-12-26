@@ -1,0 +1,3 @@
+# WARNING
+
+These scripts are kind of intended for me, not for you. They are intended to be run as root on a new debian container on a server. Not through sudo, not on your pc, on the root account on a LXC on my proxmox box. They assume all permission to make changes to your computer and put files where I intend for them to go. If you have ANY reservations about this, please take the time to set it up yourself. Thanks!
