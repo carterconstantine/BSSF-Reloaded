@@ -17,4 +17,5 @@ cp deploy/update-score-feed /usr/local/bin
 chmod +x /usr/local/bin/update-score-feed
 
 systemctl daemon-reload
-systemctl enable score-feed.service --now
+systemctl enable score-feed.service
+echo "please set up .env file in this folder then run systemctl start score-feed.service"
