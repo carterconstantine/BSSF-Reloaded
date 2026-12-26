@@ -1,3 +1,4 @@
+apt update
 apt install git curl
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
