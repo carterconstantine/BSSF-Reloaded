@@ -4,7 +4,7 @@ import discord
 from aiohttp import ClientResponseError
 
 from src.bssf_reloaded.utils.leaderboard.scoresaber import ScoreSaber
-from bssf_reloaded.utils.leaderboard.accsaber import AccSaber
+from src.bssf_reloaded.utils.leaderboard.accsaber import AccSaber
 
 
 class ScoreParser:
