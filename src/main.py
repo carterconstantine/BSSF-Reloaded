@@ -1,7 +1,7 @@
 import os
 import asyncio
 from dotenv import load_dotenv
-from bssf_reloaded.bot import ScoreFeed
+from src.bssf_reloaded.bot import ScoreFeed
 
 async def main():
     load_dotenv()
