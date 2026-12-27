@@ -1,5 +1,4 @@
 import asyncio
-import json
 
 import aiohttp
 
@@ -31,6 +30,9 @@ class WebsocketClient:
                     self.reconnect_delay = 1
 
                     await self.listen()
+
+            except Exception:
+                raise
 
             finally:
                 self.websocket = None
@@ -70,4 +72,4 @@ class WebsocketClient:
         self.websocket_task = None
         self.websocket = None
 
-        print("WebSocket client shut down")
+        print("Websocket client shut down")
