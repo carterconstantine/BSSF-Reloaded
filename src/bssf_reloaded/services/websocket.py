@@ -31,8 +31,9 @@ class WebsocketClient:
 
                     await self.listen()
 
-            except Exception:
-                raise
+
+            except Exception as e:
+                print(e)
 
             finally:
                 self.websocket = None
@@ -49,12 +50,14 @@ class WebsocketClient:
             if response.type == aiohttp.WSMsgType.TEXT:
                 try:
                     await self.on_message(response.data)
-                except Exception:
-                    raise
+                except Exception as e:
+                    print(e)
             elif response.type == aiohttp.WSMsgType.CLOSED:
                 print(f"Connection to {self.socket_url} closed")
+                break
             elif response.type == aiohttp.WSMsgType.ERROR:
                 print(f"Error received from {self.socket_url}")
+                break
 
     async def close(self):
         self.stopped = True
