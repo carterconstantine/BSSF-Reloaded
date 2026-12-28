@@ -47,12 +47,15 @@ class ScoreParser:
             )
             try:
                 acc_stars = acc_data["difficulties"][0].get("complexity", 0)
+                category_id = acc_data["difficulties"][0].get("categoryId")
             except IndexError:
                 acc_stars = 0
+                category_id = ""
             acc_pp = self.acc_utils.calculate(acc_stars, acc)
         except ClientResponseError:
             acc_stars = 0
             acc_pp = 0
+            category_id = ""
 
 
         leaderboards = []
@@ -127,4 +130,8 @@ class ScoreParser:
             "acc_stars": acc_stars,
             "acc_pp": acc_pp,
             "leaderboards": leaderboards,
+            "acc_category": category_id,
+            "time_paused": ss_data["scoreStats"].get("pauseTotalDurationSeconds", 0),
+            "td_left": ss_data["scoreStats"]["leftTimeDependence"],
+            "td_right": ss_data["scoreStats"]["rightTimeDependence"],
         }

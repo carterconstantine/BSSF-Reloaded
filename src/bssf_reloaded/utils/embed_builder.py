@@ -1,4 +1,7 @@
 import discord
+import time
+from src.bssf_reloaded.utils.leaderboard.accsaber import AccSaber
+
 class EmbedBuilder:
     def __init__(self):
         pass
@@ -13,8 +16,10 @@ class EmbedBuilder:
             )
             author_url = f"https://scoresaber.com/u/{data['player_id']}"
             field_1 = f"⭐ Stars: {data["ss_stars"]}"
-            field_2 = f"📈 Combo: {data["max_combo"]}"
-            field_3 = f"❌ Mistakes: {data["mistakes"]}"
+            field_2 = f"❌ Mistakes: {data["mistakes"]}"
+            field_3 = (
+                f":⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
+            )
         elif leaderboard == "acc":
             main_line = (
                 f"# <:accsaber:1585750521313235124> **#{data['rank']}** "
@@ -24,7 +29,9 @@ class EmbedBuilder:
             author_url = f"https://accsaber.com/players/{data['player_id']}"
             field_1 = f"🧩 Complexity: {data["acc_stars"]}"
             field_2 = f"📈 115 Streak: {data["115_streak"]}"
-            field_3 = f"⚔️ L|R: {round(data["left_acc"], 2)}|{round(data['right_acc'], 2)}"
+            field_3 = (
+                f":⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
+            )
         else:
             return None
 
@@ -87,18 +94,31 @@ class EmbedBuilder:
             )
         )
 
-
         if leaderboard == "ss":
-            view.add_item(
-                discord.ui.Button(
-                    label=f"More Stats",
-                    custom_id=f"more_stats:"
-                              f"{round(data["left_acc"], 2)}:"
-                              f"{round(data['right_acc'], 2)}:"
-                              f"{round(data["fc_acc"] * 100, 2)}:"
-                              f"{round(data["fc_pp"], 2)}"
-                )
+            custom_id = (
+                f"more_stats:"
+                f"ss:"
+                f"{round(data["time_paused"], 0)}:"
+                f"{round(data["fc_acc"] * 100, 2)}:"
+                f"{round(data["fc_pp"], 2)}"
             )
+
+        elif leaderboard == "acc":
+            custom_id = (
+                f"more_stats:"
+                f"acc:"
+                f"{round(data["time_paused"], 0)}:"
+                f"{round(data["td_left"], 3)}:"
+                f"{round(data["td_right"], 3)}:"
+                f"{AccSaber.convert_category(data["acc_category"])}"
+            )
+
+        view.add_item(
+            discord.ui.Button(
+                label=f"More Stats",
+                custom_id=custom_id
+            )
+        )
 
         return embed, view
 
@@ -111,20 +131,34 @@ class EmbedBuilder:
             mods = None
 
         embed.add_field(
-            name=f"⚔️ L|R: {more_stats["left_acc"]}|{more_stats['right_acc']}",
+            name=f"⏸️ Paused: {time.strftime("%M:%S", time.gmtime(more_stats[2]))}",
             value="\u200b",
             inline=True
         )
-        embed.add_field(
-            name=f"🌟 FC Acc: {more_stats["fc_acc"]}%",
-            value="\u200b",
-            inline=True
-        )
-        embed.add_field(
-            name=f"✨ FC PP: {more_stats["fc_pp"]}",
-            value="\u200b",
-            inline=True
-        )
+
+        if more_stats[1] == "ss":
+            embed.add_field(
+                name=f"🌟 FC Acc: {more_stats[3]}%",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"✨ FC PP: {more_stats[4]}",
+                value="\u200b",
+                inline=True
+            )
+
+        elif more_stats[1] == "acc":
+            embed.add_field(
+                name=f"⌚ L|R TD: {more_stats[3]} | {more_stats[4]}",
+                value="\u200b",
+                inline=True
+            )
+            embed.add_field(
+                name=f"🗃️ Category: {more_stats[5]}",
+                value="\u200b",
+                inline=True
+            )
 
         if mods:
             embed.add_field(

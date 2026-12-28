@@ -81,6 +81,17 @@ class AccSaber:
             return "Unknown"
 
     @staticmethod
+    def convert_category(category_id):
+        if category_id == "b0000000-0000-0000-0000-000000000001":
+            return "True"
+        elif category_id == "b0000000-0000-0000-0000-000000000002":
+            return "Standard"
+        elif category_id == "b0000000-0000-0000-0000-000000000003":
+            return "Tech"
+        else:
+            return "Unknown"
+
+    @staticmethod
     def calculate(complexity, accuracy):
         return (
             (complexity + 18) * AccSaber.complexity_multiplier *
