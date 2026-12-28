@@ -39,11 +39,12 @@ class ScoreParser:
 
         map_hash = ss_data["leaderboard"]["map"]["hash"]
         map_diff_num = ss_data["leaderboard"]["difficulty"]["difficulty"]
+        acc_difficulty = AccSaber.convert_difficulty(map_diff_num)
         acc = ss_data["score"]["accuracy"]
         try:
             acc_data = await self.acc_api.get(
                 f"maps/hash/{map_hash}"
-                f"?difficulty={self.acc_utils.convert_difficulty(map_diff_num)}"
+                f"?difficulty={acc_difficulty}"
             )
             try:
                 acc_stars = acc_data["difficulties"][0].get("complexity", 0)
@@ -134,4 +135,5 @@ class ScoreParser:
             "time_paused": ss_data["scoreStats"].get("pauseTotalDurationSeconds", 0),
             "td_left": ss_data["scoreStats"]["leftTimeDependence"],
             "td_right": ss_data["scoreStats"]["rightTimeDependence"],
+            "acc_difficulty": acc_difficulty
         }
