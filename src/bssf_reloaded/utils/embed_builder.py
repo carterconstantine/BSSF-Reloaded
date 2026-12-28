@@ -30,7 +30,7 @@ class EmbedBuilder:
             return None
 
         field_3 = (
-            f"⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
+            f"⚔️ Hit: {round(data["left_acc"], 2)}|{round(data['right_acc'], 2)}"
         )
 
         embed = discord.Embed(
@@ -160,7 +160,7 @@ class EmbedBuilder:
 
         elif more_stats[1] == "acc":
             embed.add_field(
-                name=f"⌚ L|R TD: {more_stats[3]} | {more_stats[4]}",
+                name=f"⌚ TD: {more_stats[3]}|{more_stats[4]}",
                 value="\u200b",
                 inline=True
             )
