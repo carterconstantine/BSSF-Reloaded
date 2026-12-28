@@ -124,7 +124,11 @@ class EmbedBuilder:
         return embed, view
 
     @staticmethod
-    async def add_more_stats(embed, view, more_stats):
+    async def add_more_stats(
+        embed,
+        view,
+        more_stats
+    ):
         try:
             mods = embed.fields[3].name
             embed.remove_field(3)
@@ -132,7 +136,15 @@ class EmbedBuilder:
             mods = None
 
         embed.add_field(
-            name=f"⏸️ Paused: {time.strftime("%M:%S", time.gmtime(more_stats[2]))}",
+            name=f"⏸️ Paused: "
+                 f"{time.strftime(
+                     "%M:%S", 
+                     time.gmtime(
+                         int(
+                             more_stats[2]
+                         )
+                     )
+                 )}",
             value="\u200b",
             inline=True
         )
