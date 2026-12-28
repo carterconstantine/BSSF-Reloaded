@@ -30,7 +30,8 @@ class EmbedBuilder:
             field_1 = f"🧩 Complexity: {data["acc_stars"]}"
             field_2 = f"📈 115 Streak: {data["115_streak"]}"
             field_3 = (
-                f":⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
+                f"⚔️ L|R Acc: {round(data["left_acc"], 2)} "
+                f"| {round(data['right_acc'], 2)}"
             )
         else:
             return None
