@@ -17,9 +17,6 @@ class EmbedBuilder:
             author_url = f"https://scoresaber.com/u/{data['player_id']}"
             field_1 = f"⭐ Stars: {data["ss_stars"]}"
             field_2 = f"❌ Mistakes: {data["mistakes"]}"
-            field_3 = (
-                f":⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
-            )
         elif leaderboard == "acc":
             main_line = (
                 f"# <:accsaber:1585750521313235124> **#{data['rank']}** "
@@ -29,12 +26,12 @@ class EmbedBuilder:
             author_url = f"https://accsaber.com/players/{data['player_id']}"
             field_1 = f"🧩 Complexity: {data["acc_stars"]}"
             field_2 = f"📈 115 Streak: {data["115_streak"]}"
-            field_3 = (
-                f"⚔️ L|R Acc: {round(data["left_acc"], 2)} "
-                f"| {round(data['right_acc'], 2)}"
-            )
         else:
             return None
+
+        field_3 = (
+            f"⚔️ L|R: {round(data["left_acc"], 2)} | {round(data['right_acc'], 2)}"
+        )
 
         embed = discord.Embed(
             title=f"{data['player_name']} "
