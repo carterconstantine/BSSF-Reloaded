@@ -76,14 +76,6 @@ class EmbedBuilder:
 
         view = discord.ui.View()
 
-        view.add_item(
-            discord.ui.Button(
-                label=f"Watch Replay",
-                url=f"https://watch.scoresaber.com/?scoreId={data['score_id']}"
-                    f"&autoPlay=true"
-            )
-        )
-
         if leaderboard == "ss":
             view.add_item(
                 discord.ui.Button(
@@ -118,6 +110,14 @@ class EmbedBuilder:
                 f"{round(data["td_right"], 3)}:"
                 f"{AccSaber.convert_category(data["acc_category"])}"
             )
+
+        view.add_item(
+            discord.ui.Button(
+                label=f"Watch Replay",
+                url=f"https://watch.scoresaber.com/?scoreId={data['score_id']}"
+                    f"&autoPlay=true"
+            )
+        )
 
         view.add_item(
             discord.ui.Button(
