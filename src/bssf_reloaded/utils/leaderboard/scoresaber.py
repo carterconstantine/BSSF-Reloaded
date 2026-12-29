@@ -1,7 +1,7 @@
 from src.bssf_reloaded.utils.leaderboard.curve_interpolator import CurveInterpolator
 
 class ScoreSaber:
-    star_multiplier = 42.11
+    star_multiplier = 42.117208413
 
     def __init__(self, api):
         self.api = api
