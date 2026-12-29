@@ -146,7 +146,9 @@ class EmbedBuilder:
                      "%M:%S", 
                      time.gmtime(
                          int(
-                             more_stats[2]
+                             float(
+                                 more_stats[2]
+                             )
                          )
                      )
                  )}",
