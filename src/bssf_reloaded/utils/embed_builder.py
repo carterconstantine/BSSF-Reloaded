@@ -97,7 +97,7 @@ class EmbedBuilder:
             view.add_item(
                 discord.ui.Button(
                     label=f"View on AccSaber",
-                    url=f"https://accsaber.com/map/{data["beatsaver_id"]}"
+                    url=f"https://accsaber.com/maps/{data["beatsaver_id"]}"
                         f"?difficulty={data["acc_difficulty"]}"
                 )
             )
