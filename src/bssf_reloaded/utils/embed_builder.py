@@ -106,8 +106,8 @@ class EmbedBuilder:
                 f"more_stats:"
                 f"acc:"
                 f"{round(data["time_paused"], 0)}:"
-                f"{round(data["td_left"], 3)}:"
-                f"{round(data["td_right"], 3)}:"
+                f"{round(data["td_left"], 2)}:"
+                f"{round(data["td_right"], 2)}:"
                 f"{AccSaber.convert_category(data["acc_category"])}"
             )
 
