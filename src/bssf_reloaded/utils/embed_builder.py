@@ -80,8 +80,7 @@ class EmbedBuilder:
             view.add_item(
                 discord.ui.Button(
                     label=f"View on ScoreSaber",
-                    url=f"https://scoresaber.com/map/{data["map_id"]}"
-                        f"/difficulty/{data["difficulty_id"]}"
+                    url=f"https://scoresaber.com/score/{data["score_id"]}"
                 )
             )
 
