@@ -17,6 +17,10 @@ class EmbedBuilder:
             author_url = f"https://scoresaber.com/u/{data['player_id']}"
             field_1 = f"⭐ Stars: {data["ss_stars"]}"
             field_2 = f"❌ Mistakes: {data["mistakes"]}"
+            map_url = (
+                f"https://scoresaber.com/map/{data["map_id"]}"
+                f"/difficulty/{data["difficulty_id"]}"
+            )
         elif leaderboard == "acc":
             main_line = (
                 f"# <:accsaber:1585750521313235124> **#{data['rank']}** "
@@ -26,6 +30,10 @@ class EmbedBuilder:
             author_url = f"https://accsaber.com/players/{data['player_id']}"
             field_1 = f"🧩 Complexity: {data["acc_stars"]}"
             field_2 = f"📈 115 Streak: {data["115_streak"]}"
+            map_url = (
+                f"https://accsaber.com/maps/{data["beatsaver_id"]}"
+                f"?difficulty={data["acc_difficulty"]}"
+            )
         else:
             return None
 
@@ -38,7 +46,7 @@ class EmbedBuilder:
                   f"scored on {data['song_name']} [{data['difficulty_name']}]!",
             description=main_line,
             color=data["color"],
-            url=f"https://beatsaver.com/maps/{data['beatsaver_id']}"
+            url=map_url
         )
 
         embed.set_thumbnail(
@@ -77,13 +85,6 @@ class EmbedBuilder:
         view = discord.ui.View()
 
         if leaderboard == "ss":
-            view.add_item(
-                discord.ui.Button(
-                    label=f"View on ScoreSaber",
-                    url=f"https://scoresaber.com/score/{data["score_id"]}"
-                )
-            )
-
             custom_id = (
                 f"more_stats:"
                 f"ss:"
@@ -93,14 +94,6 @@ class EmbedBuilder:
             )
 
         elif leaderboard == "acc":
-            view.add_item(
-                discord.ui.Button(
-                    label=f"View on AccSaber",
-                    url=f"https://accsaber.com/maps/{data["beatsaver_id"]}"
-                        f"?difficulty={data["acc_difficulty"]}"
-                )
-            )
-
             custom_id = (
                 f"more_stats:"
                 f"acc:"
@@ -112,9 +105,8 @@ class EmbedBuilder:
 
         view.add_item(
             discord.ui.Button(
-                label=f"Watch Replay",
-                url=f"https://watch.scoresaber.com/?scoreId={data['score_id']}"
-                    f"&autoPlay=true"
+                label=f"View Score",
+                url=f"https://scoresaber.com/score/{data["score_id"]}"
             )
         )
 
